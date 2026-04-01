@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aymen Cherguia — Portfolio TI</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #06060a;
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    :root {
+      --v: #A855F7; --vd: #7C3AED; --vh: #9333EA;
+      --b: #3B82F6; --c: #0891B2; --bg: #06060a;
+      --card: rgba(255,255,255,0.04); --border: rgba(255,255,255,0.08);
+      --gray: #6B7280; --lgray: #9CA3AF;
+    }
+
+    /* ══════════════════════════════════════════
+       FOND ANIMÉ — blobs flottants
+    ══════════════════════════════════════════ */
+    .bg-anim {
+      position: fixed; inset: 0; z-index: 0;
+      overflow: hidden; pointer-events: none;
+    }
+    .blob {
+      position: absolute; border-radius: 50%;
+      filter: blur(100px);
+    }
+    .blob-1 {
+      width: 650px; height: 650px;
+      background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
+      top: -150px; left: -150px; opacity: .18;
+      animation: b1 20s ease-in-out infinite;
+    }
+    .blob-2 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #0891b2 0%, transparent 70%);
+      bottom: -120px; right: -100px; opacity: .14;
+      animation: b2 24s ease-in-out infinite;
+    }
+    .blob-3 {
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, #3b82f6 0%, transparent 70%);
+      top: 35%; left: 35%; opacity: .07;
+      animation: b3 17s ease-in-out infinite;
+    }
+    .blob-4 {
+      width: 340px; height: 340px;
+      background: radial-gradient(circle, #a855f7 0%, transparent 70%);
+      top: 15%; right: 15%; opacity: .09;
+      animation: b4 22s ease-in-out infinite;
+    }
+    .blob-5 {
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, #06b6d4 0%, transparent 70%);
+      bottom: 25%; left: 8%; opacity: .08;
+      animation: b5 28s ease-in-out infinite;
+    }
+    .blob-6 {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, #4f46e5 0%, transparent 70%);
+      top: 55%; right: 8%; opacity: .09;
+      animation: b6 19s ease-in-out infinite;
+    }
+
+    /* Projections lumineuses — rayons qui balaient */
+    .ray { position: absolute; pointer-events: none; filter: blur(1.5px); opacity: 0; }
+    .ray-1 {
+      width: 2px; height: 75vh;
+      background: linear-gradient(to bottom, rgba(168,85,247,.5), rgba(168,85,247,.1) 55%, transparent);
+      top: 0; left: 18%; transform-origin: top center;
+      animation: ray-sweep1 10s ease-in-out infinite;
+    }
+    .ray-2 {
+      width: 2px; height: 60vh;
+      background: linear-gradient(to bottom, rgba(59,130,246,.4), rgba(59,130,246,.08) 60%, transparent);
+      top: 0; right: 22%; transform-origin: top center;
+      animation: ray-sweep2 13s ease-in-out infinite 2.5s;
+    }
+    .ray-3 {
+      width: 2px; height: 50vh;
+      background: linear-gradient(to bottom, rgba(8,145,178,.35), rgba(8,145,178,.06) 60%, transparent);
+      top: 0; left: 55%; transform-origin: top center;
+      animation: ray-sweep3 9s ease-in-out infinite 1s;
+    }
+    .ray-4 {
+      width: 2px; height: 65vh;
+      background: linear-gradient(to bottom, rgba(124,58,237,.4), rgba(124,58,237,.06) 65%, transparent);
+      top: 0; left: 40%; transform-origin: top center;
+      animation: ray-sweep4 15s ease-in-out infinite 4s;
+    }
+    .ray-5 {
+      width: 2px; height: 45vh;
+      background: linear-gradient(to bottom, rgba(59,130,246,.3), transparent);
+      top: 0; right: 38%; transform-origin: top center;
+      animation: ray-sweep5 11s ease-in-out infinite 6s;
+    }
+    @keyframes ray-sweep1 {
+      0%   { opacity:0; transform: rotate(-5deg) translateX(-30px); }
+      25%  { opacity:1; transform: rotate(8deg) translateX(0); }
+      75%  { opacity:1; transform: rotate(5deg) translateX(20px); }
+      100% { opacity:0; transform: rotate(12deg) translateX(50px); }
+    }
+    @keyframes ray-sweep2 {
+      0%   { opacity:0; transform: rotate(10deg) translateX(20px); }
+      30%  { opacity:1; transform: rotate(-8deg) translateX(-10px); }
+      70%  { opacity:1; transform: rotate(-12deg) translateX(-25px); }
+      100% { opacity:0; transform: rotate(-6deg) translateX(15px); }
+    }
+    @keyframes ray-sweep3 {
+      0%,100% { opacity:0; transform: rotate(3deg); }
+      40%,60% { opacity:1; transform: rotate(-4deg) translateX(-15px); }
+    }
+    @keyframes ray-sweep4 {
+      0%   { opacity:0; transform: rotate(-8deg) translateX(-20px); }
+      35%  { opacity:1; transform: rotate(4deg) translateX(10px); }
+      65%  { opacity:1; transform: rotate(7deg) translateX(25px); }
+      100% { opacity:0; transform: rotate(2deg) translateX(-10px); }
+    }
+    @keyframes ray-sweep5 {
+      0%,100% { opacity:0; transform: rotate(12deg); }
+      40%,60% { opacity:1; transform: rotate(6deg) translateX(-20px); }
+    }
+
+    /* Particules flottantes */
+    .particle { position: absolute; border-radius: 50%; pointer-events: none; }
+    .pt1 { width:3px; height:3px; background:rgba(168,85,247,.8); top:12%; left:22%; animation: pt1 18s ease-in-out infinite; }
+    .pt2 { width:2px; height:2px; background:rgba(59,130,246,.7); top:48%; left:68%; animation: pt2 22s ease-in-out infinite 4s; }
+    .pt3 { width:4px; height:4px; background:rgba(8,145,178,.6); top:72%; left:38%; animation: pt3 16s ease-in-out infinite 8s; }
+    .pt4 { width:2px; height:2px; background:rgba(168,85,247,.6); top:28%; right:28%; animation: pt4 25s ease-in-out infinite 2s; }
+    .pt5 { width:3px; height:3px; background:rgba(59,130,246,.5); top:82%; left:12%; animation: pt5 20s ease-in-out infinite 6s; }
+    .pt6 { width:2px; height:2px; background:rgba(124,58,237,.7); top:55%; right:18%; animation: pt6 14s ease-in-out infinite 11s; }
+    .pt7 { width:3px; height:3px; background:rgba(8,145,178,.5); top:35%; left:80%; animation: pt7 28s ease-in-out infinite 1s; }
+    .pt8 { width:2px; height:2px; background:rgba(168,85,247,.6); top:90%; right:45%; animation: pt8 19s ease-in-out infinite 9s; }
+    @keyframes pt1 { 0%{transform:translate(0,0);opacity:0} 10%{opacity:1} 90%{opacity:.8} 100%{transform:translate(120px,-280px);opacity:0} }
+    @keyframes pt2 { 0%{transform:translate(0,0);opacity:0} 10%{opacity:1} 90%{opacity:.7} 100%{transform:translate(-80px,-220px);opacity:0} }
+    @keyframes pt3 { 0%{transform:translate(0,0);opacity:0} 15%{opacity:.9} 85%{opacity:.6} 100%{transform:translate(60px,-200px);opacity:0} }
+    @keyframes pt4 { 0%{transform:translate(0,0);opacity:0} 12%{opacity:1} 88%{opacity:.7} 100%{transform:translate(-100px,-260px);opacity:0} }
+    @keyframes pt5 { 0%{transform:translate(0,0);opacity:0} 10%{opacity:.8} 90%{opacity:.5} 100%{transform:translate(90px,-300px);opacity:0} }
+    @keyframes pt6 { 0%{transform:translate(0,0);opacity:0} 8%{opacity:1} 92%{opacity:.8} 100%{transform:translate(-70px,-180px);opacity:0} }
+    @keyframes pt7 { 0%{transform:translate(0,0);opacity:0} 12%{opacity:.7} 88%{opacity:.5} 100%{transform:translate(-130px,-240px);opacity:0} }
+    @keyframes pt8 { 0%{transform:translate(0,0);opacity:0} 10%{opacity:.9} 90%{opacity:.6} 100%{transform:translate(50px,-220px);opacity:0} }
+    @keyframes b1 {
+      0%   { transform: translate(0,0) scale(1); }
+      25%  { transform: translate(100px,-80px) scale(1.12); }
+      50%  { transform: translate(180px,60px) scale(.95); }
+      75%  { transform: translate(70px,130px) scale(1.08); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+    @keyframes b2 {
+      0%   { transform: translate(0,0) scale(1); }
+      33%  { transform: translate(-90px,70px) scale(1.18); }
+      66%  { transform: translate(70px,-90px) scale(.9); }
+      100% { transform: translate(0,0) scale(1); }
+    }
+    @keyframes b3 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      40%     { transform: translate(-120px,-60px) scale(1.2); }
+      80%     { transform: translate(80px,100px) scale(.88); }
+    }
+    @keyframes b4 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      50%     { transform: translate(-80px,80px) scale(1.15); }
+    }
+    @keyframes b5 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      35%     { transform: translate(130px,-50px) scale(1.1); }
+      70%     { transform: translate(-60px,80px) scale(.93); }
+    }
+    @keyframes b6 {
+      0%,100% { transform: translate(0,0) scale(1); }
+      45%     { transform: translate(-100px,-90px) scale(1.14); }
+    }
+
+    /* ══════════════════════════════════════════
+       NAVBAR
+    ══════════════════════════════════════════ */
+    header {
+      position: fixed; top: 0; left: 0; width: 100%;
+      z-index: 100; padding: 1.1rem 3rem;
+      background: rgba(6,6,10,.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav {
+      max-width: 1260px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-size: 1.3rem; font-weight: 900;
+      letter-spacing: .12em; color: var(--v);
+      transition: text-shadow .3s;
+    }
+    .logo:hover { text-shadow: 0 0 20px rgba(168,85,247,.6); }
+    .nav-links { display: flex; gap: 2.5rem; }
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; color: #9CA3AF;
+      padding-bottom: 4px; border-bottom: 2px solid transparent;
+      transition: color .25s, border-color .25s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: #fff; border-color: var(--v);
+    }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all .3s; }
+
+    /* ══════════════════════════════════════════
+       SECTION ACCUEIL (WELCOME)
+    ══════════════════════════════════════════ */
+    #welcome {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      position: relative; z-index: 10;
+      text-align: center; padding: 6rem 1.5rem 4rem;
+    }
+    .w-icons { display: flex; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .w-icon {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; transition: transform .3s, box-shadow .3s;
+    }
+    .w-icon:hover { transform: translateY(-5px); }
+    .w-icon.vi {
+      color: var(--v);
+      box-shadow: 0 0 18px rgba(168,85,247,.3), 0 0 40px rgba(168,85,247,.12);
+      border-color: rgba(168,85,247,.35);
+    }
+    .w-icon.wh {
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.2);
+    }
+    .w-icon.bl {
+      color: var(--b);
+      box-shadow: 0 0 18px rgba(59,130,246,.3), 0 0 40px rgba(59,130,246,.12);
+      border-color: rgba(59,130,246,.35);
+    }
+    #welcome h1.sub {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; letter-spacing: -.02em; margin-bottom: .25rem;
+    }
+    #welcome h1.grad {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900; letter-spacing: -.02em;
+      background: linear-gradient(135deg, var(--v), var(--b));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 2rem;
+    }
+    .w-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .55rem 1.4rem;
+      border: 1px solid rgba(168,85,247,.3); border-radius: 50px;
+      background: rgba(168,85,247,.06);
+      color: var(--lgray); font-size: .9rem; font-family: 'Courier New', monospace;
+      min-width: 230px; justify-content: flex-start;
+    }
+    .w-badge i { color: var(--v); flex-shrink: 0; }
+    #domain-text { letter-spacing: .03em; }
+    .domain-cursor {
+      display: inline-block; width: 2px; height: 1em;
+      background: var(--v); vertical-align: middle; margin-left: 1px;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .scroll-down {
+      position: absolute; bottom: 2.5rem;
+      color: #374151; font-size: 1.4rem;
+      animation: bd 2s ease-in-out infinite; transition: color .3s;
+    }
+    .scroll-down:hover { color: var(--v); }
+    @keyframes bd { 0%,100%{transform:translateY(0)} 50%{transform:translateY(9px)} }
+
+    /* ══════════════════════════════════════════
+       SECTION HERO
+    ══════════════════════════════════════════ */
+    #accueil {
+      min-height: 100vh; display: flex; align-items: center;
+      position: relative; z-index: 10; padding: 8rem 3rem 4rem;
+    }
+    .hero-inner {
+      max-width: 1260px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .35rem .9rem; border: 1px solid rgba(255,255,255,.1);
+      border-radius: 50px; background: rgba(255,255,255,.03);
+      color: var(--lgray); font-size: .78rem; font-weight: 500;
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-weight: 900; letter-spacing: -.03em;
+      line-height: 1.05; margin-bottom: 1.2rem;
+    }
+    .hero-title .accent {
+      background: linear-gradient(135deg, var(--v), var(--b));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tw-wrap {
+      font-size: 1.1rem; font-weight: 500; color: var(--lgray);
+      min-height: 1.8rem; display: flex; align-items: center; gap: 2px;
+      margin-bottom: 1.4rem;
+    }
+    #tw { color: #E5E7EB; }
+    .cursor { color: var(--v); font-weight: 700; animation: blink 1s step-end infinite; }
+    .hero-desc {
+      color: var(--lgray); font-size: .95rem; line-height: 1.8;
+      max-width: 480px; margin-bottom: 1.75rem;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 1.75rem; }
+    .tag {
+      padding: .42rem 1rem; border-radius: 50px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.03);
+      font-size: .82rem; font-weight: 600; color: #D1D5DB;
+      cursor: default; transition: border-color .25s, color .25s, transform .2s, box-shadow .25s;
+    }
+    .tag:hover {
+      border-color: var(--v); color: var(--v);
+      transform: translateY(-2px);
+      box-shadow: 0 0 12px rgba(168,85,247,.25);
+    }
+    .cta { display: flex; gap: .9rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+    /* Boutons avec halo lumineux */
+    .btn-fill {
+      padding: .72rem 1.6rem; background: var(--v); color: #fff;
+      border-radius: 9px; font-weight: 700; font-size: .92rem;
+      border: none; cursor: pointer;
+      box-shadow: 0 0 18px rgba(168,85,247,.45), 0 0 40px rgba(168,85,247,.2);
+      transition: background .25s, transform .2s, box-shadow .25s;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .btn-fill:hover {
+      background: var(--vh); transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(168,85,247,.65), 0 0 60px rgba(168,85,247,.3);
+    }
+    .btn-ghost {
+      padding: .72rem 1.6rem; background: rgba(255,255,255,.04); color: #D1D5DB;
+      border-radius: 9px; font-weight: 700; font-size: .92rem;
+      border: 1px solid rgba(255,255,255,.14); cursor: pointer;
+      box-shadow: 0 0 12px rgba(255,255,255,.04);
+      transition: border-color .25s, color .25s, transform .2s, box-shadow .25s;
+      display: inline-flex; align-items: center; gap: .4rem;
+    }
+    .btn-ghost:hover {
+      border-color: var(--v); color: var(--v);
+      transform: translateY(-2px);
+      box-shadow: 0 0 18px rgba(168,85,247,.3), 0 0 40px rgba(168,85,247,.12);
+    }
+
+    /* Icônes sociales — hero (avec halo) */
+    .socials { display: flex; gap: 1rem; align-items: center; }
+    .soc {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(255,255,255,.04);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--lgray);
+      transition: color .25s, border-color .25s, transform .2s, box-shadow .25s;
+    }
+    .soc:hover { transform: translateY(-4px); }
+    .soc.li {
+      border: 1px solid rgba(168,85,247,.3); color: var(--v);
+      box-shadow: 0 0 16px rgba(168,85,247,.3), 0 0 35px rgba(168,85,247,.12);
+    }
+    .soc.li:hover {
+      box-shadow: 0 0 24px rgba(168,85,247,.55), 0 0 50px rgba(168,85,247,.25);
+    }
+    .soc.gh {
+      border: 1px solid rgba(255,255,255,.15); color: #e5e7eb;
+      box-shadow: 0 0 14px rgba(255,255,255,.07);
+    }
+    .soc.gh:hover {
+      box-shadow: 0 0 22px rgba(255,255,255,.18), 0 0 40px rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.35);
+    }
+    .soc.em {
+      border: 1px solid rgba(59,130,246,.3); color: var(--b);
+      box-shadow: 0 0 16px rgba(59,130,246,.3), 0 0 35px rgba(59,130,246,.12);
+    }
+    .soc.em:hover {
+      box-shadow: 0 0 24px rgba(59,130,246,.55), 0 0 50px rgba(59,130,246,.25);
+    }
+
+    /* ══════════════════════════════════════════
+       ILLUSTRATION TECH
+    ══════════════════════════════════════════ */
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .illustration {
+      position: relative; width: 480px; height: 440px;
+      filter: drop-shadow(0 24px 70px rgba(124,58,237,.28));
+    }
+    .gear {
+      position: absolute; color: rgba(255,255,255,.065);
+      line-height: 1; pointer-events: none;
+    }
+    .gear-1 { font-size: 280px; top: -30px; right: -40px; animation: spin 22s linear infinite; }
+    .gear-2 { font-size: 180px; bottom: 20px; left: -20px; animation: spin 16s linear infinite reverse; }
+    .gear-3 { font-size: 100px; top: 60px; left: 40px; animation: spin 10s linear infinite; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+    .monitor {
+      position: absolute; top: 55px; left: 50%;
+      transform: translateX(-50%); width: 260px;
+    }
+    .monitor-body {
+      transform: perspective(700px) rotateY(-8deg) rotateX(4deg);
+      transform-style: preserve-3d;
+    }
+    .mon-frame {
+      background: #0a0a12;
+      border: 2px solid rgba(124,58,237,.5); border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(124,58,237,.25), inset 0 0 30px rgba(124,58,237,.05);
+    }
+    .mon-bar {
+      height: 26px; background: rgba(124,58,237,.12);
+      border-bottom: 1px solid rgba(124,58,237,.2);
+      display: flex; align-items: center; padding: 0 10px; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot.r{background:#ef4444} .dot.y{background:#f59e0b} .dot.g{background:#22c55e}
+    .mon-screen { display: grid; grid-template-columns: 70px 1fr; height: 155px; }
+    .mon-sidebar {
+      background: rgba(59,130,246,.07);
+      border-right: 1px solid rgba(59,130,246,.15);
+      padding: 8px 6px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .sb-item { height: 6px; border-radius: 3px; opacity: .6; }
+    .sb-item.purple{background:var(--v)} .sb-item.blue{background:var(--b)}
+    .sb-item.cyan{background:var(--c)} .sb-item.gray{background:rgba(255,255,255,.15)}
+    .mon-code { padding: 8px 10px; display: flex; flex-direction: column; gap: 7px; overflow: hidden; }
+    .cl { height: 6px; border-radius: 3px; opacity: .65; animation: codeLine 4s ease-in-out infinite; }
+    .cl.or{background:#f97316} .cl.ye{background:#eab308} .cl.wh{background:rgba(255,255,255,.2)}
+    .cl.pu{background:var(--v)} .cl.cy{background:var(--c)}
+    @keyframes codeLine {
+      0%,100% { opacity: .65; }
+      50% { opacity: .9; }
+    }
+    .mon-stand { width: 10px; height: 28px; background: rgba(124,58,237,.3); margin: 0 auto; }
+    .mon-base { width: 70px; height: 8px; background: rgba(124,58,237,.2); border-radius: 4px; margin: 0 auto; }
+
+    /* Floating panels */
+    .fp {
+      position: absolute; background: rgba(12,12,20,.85);
+      border: 1px solid rgba(255,255,255,.1); border-radius: 12px;
+      padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+      backdrop-filter: blur(12px); font-size: .78rem; font-weight: 600; white-space: nowrap;
+    }
+    .fp-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .fp.cloud {
+      top: 15px; right: 10px; color: #67e8f9;
+      border-color: rgba(8,145,178,.4);
+      box-shadow: 0 0 20px rgba(8,145,178,.2);
+      animation: flt1 3.5s ease-in-out infinite;
+    }
+    .fp.cloud .fp-icon { background: rgba(8,145,178,.15); color: #22d3ee; }
+    .fp.admin {
+      top: 200px; left: -10px; color: #a5b4fc;
+      border-color: rgba(99,102,241,.4);
+      box-shadow: 0 0 20px rgba(99,102,241,.2);
+      animation: flt2 4s ease-in-out infinite;
+    }
+    .fp.admin .fp-icon { background: rgba(99,102,241,.15); color: #818cf8; }
+    .fp.check {
+      bottom: 70px; right: 20px; color: #6ee7b7;
+      border-color: rgba(16,185,129,.4);
+      box-shadow: 0 0 20px rgba(16,185,129,.2);
+      animation: flt3 3.2s ease-in-out infinite;
+    }
+    .fp.check .fp-icon { background: rgba(16,185,129,.15); color: #34d399; }
+    .fp.docker {
+      bottom: 140px; left: 5px; color: #93c5fd;
+      border-color: rgba(59,130,246,.4);
+      box-shadow: 0 0 20px rgba(59,130,246,.2);
+      animation: flt4 3.8s ease-in-out infinite;
+    }
+    .fp.docker .fp-icon { background: rgba(59,130,246,.15); color: #60a5fa; }
+    @keyframes flt1{0%,100%{transform:translateY(0)}  50%{transform:translateY(-12px)}}
+    @keyframes flt2{0%,100%{transform:translateY(0)}  50%{transform:translateY(-9px)}}
+    @keyframes flt3{0%,100%{transform:translateY(0)}  50%{transform:translateY(-14px)}}
+    @keyframes flt4{0%,100%{transform:translateY(0)}  50%{transform:translateY(-8px)}}
+
+    /* ══════════════════════════════════════════
+       SECTIONS COMMUNES
+    ══════════════════════════════════════════ */
+    section { position: relative; z-index: 10; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 3rem; }
+    .sec-header { text-align: center; margin-bottom: 4rem; }
+    .sec-title {
+      font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+      background: linear-gradient(135deg, var(--v), var(--b));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: .75rem;
+    }
+    .sec-sub {
+      color: #D1D5DB; font-size: .95rem;
+      display: flex; align-items: center; justify-content: center; gap: .75rem;
+    }
+    .sec-sub i { color: var(--v); }
+
+    /* ══════════════════════════════════════════
+       SECTION À PROPOS
+    ══════════════════════════════════════════ */
+    #apropos { padding: 9rem 3rem; }
+    .about-grid {
+      max-width: 1260px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center; margin-bottom: 3.5rem;
+    }
+    .about-greeting { font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 700; color: var(--v); margin-bottom: .15rem; }
+    .about-name { font-size: clamp(1.8rem,3vw,2.4rem); font-weight: 900; color: #fff; text-shadow: 0 0 10px rgba(0,0,0,.8); margin-bottom: 1.4rem; }
+    .about-bio { color: var(--lgray); line-height: 1.8; font-size: .97rem; margin-bottom: 1.75rem; }
+    .about-btns { display: flex; gap: .9rem; flex-wrap: wrap; }
+    .avatar-wrap { display: flex; justify-content: flex-end; position: relative; }
+    .avatar-glow { position: absolute; inset: 8px; border-radius: 50%; background: linear-gradient(135deg,var(--v),var(--b)); filter: blur(40px); opacity: .12; transition: opacity .5s; pointer-events: none; }
+    .avatar-wrap:hover .avatar-glow { opacity: .2; }
+    .avatar-circle {
+      width: 270px; height: 270px; border-radius: 50%;
+      background: linear-gradient(135deg, #1e1a38, #0e0c20);
+      border: 1px solid rgba(255,255,255,.1);
+      position: relative; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: center;
+      overflow: hidden; box-shadow: inset 0 -20px 40px rgba(0,0,0,.95);
+      transition: border-color .4s, transform .4s;
+    }
+    .avatar-wrap:hover .avatar-circle {
+      border-color: rgba(168,85,247,.5);
+      transform: scale(1.07);
+    }
+    /* Scan intérieur — effet radar */
+    .avatar-scan {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(from 0deg at 50% 50%,
+        transparent 0%, rgba(168,85,247,.22) 12%, transparent 24%);
+      opacity: 0; transition: opacity .35s;
+      pointer-events: none; z-index: 1;
+    }
+    .avatar-wrap:hover .avatar-scan {
+      opacity: 1;
+      animation: scan-rotate 2.2s linear infinite;
+    }
+    @keyframes scan-rotate { to { transform: rotate(360deg); } }
+    /* Lueur intérieure radiale */
+    .avatar-inner-glow {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: radial-gradient(circle at 50% 40%, rgba(168,85,247,.28) 0%, rgba(59,130,246,.12) 45%, transparent 70%);
+      opacity: 0; transition: opacity .5s;
+      pointer-events: none; z-index: 1;
+    }
+    .avatar-wrap:hover .avatar-inner-glow { opacity: 1; }
+    /* Ligne de scan horizontale */
+    .avatar-scanline {
+      position: absolute; left: 0; right: 0;
+      height: 2px; background: linear-gradient(90deg, transparent, rgba(168,85,247,.6) 40%, rgba(59,130,246,.6) 60%, transparent);
+      pointer-events: none; z-index: 2;
+      opacity: 0; top: 50%;
+    }
+    .avatar-wrap:hover .avatar-scanline {
+      opacity: 1;
+      animation: scanline-sweep 2s ease-in-out infinite;
+    }
+    @keyframes scanline-sweep {
+      0%   { top: 15%; opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { top: 85%; opacity: 0; }
+    }
+    .avatar-circle i { font-size: 10.5rem; color: #080615; transform: translateY(2rem); transition: transform .4s; position: relative; z-index: 3; }
+    .avatar-wrap:hover .avatar-circle i { transform: translateY(1.5rem); }
+    .avatar-sheen { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(to bottom,rgba(255,255,255,.06),transparent 50%); pointer-events: none; z-index: 4; }
+
+    /* Stats — chaque carte réagit indépendamment au survol */
+    .stats-row {
+      max-width: 1260px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem;
+    }
+    .stat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.4rem; position: relative;
+      transition: border-color .3s, transform .35s, box-shadow .35s;
+      cursor: default;
+    }
+    .stat-card:hover {
+      transform: translateY(-6px) scale(1.04);
+      border-color: rgba(168,85,247,.4);
+      box-shadow: 0 12px 35px rgba(168,85,247,.15);
+    }
+    .stat-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.1rem; }
+    .stat-ico { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; color: #D1D5DB; font-size: .9rem; }
+    .stat-num { font-size: 2.4rem; font-weight: 900; color: #fff; }
+    .stat-lbl { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: var(--v); margin-bottom: .2rem; }
+    .stat-sub { font-size: .7rem; color: #374151; }
+    .stat-arr { position: absolute; bottom: 1.2rem; right: 1.2rem; color: #374151; font-size: .78rem; transition: color .3s; }
+    .stat-card:hover .stat-arr { color: var(--v); }
+
+    /* ══════════════════════════════════════════
+       SECTION PROJETS (TABS)
+    ══════════════════════════════════════════ */
+    #projets { padding: 9rem 3rem; }
+    .portfolio-inner { max-width: 1260px; margin: 0 auto; }
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; margin-bottom: 2.5rem;
+    }
+    .tab-btn {
+      padding: 1rem; background: transparent;
+      border: none; color: var(--lgray);
+      font-size: .88rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      transition: background .25s, color .25s;
+    }
+    .tab-btn:not(:last-child) { border-right: 1px solid var(--border); }
+    .tab-btn.active { background: rgba(168,85,247,.12); color: #fff; }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Cartes projets */
+    .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+    .proj-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; overflow: hidden; cursor: pointer;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .proj-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg,var(--v),var(--b));
+      opacity: 0; transition: opacity .3s;
+    }
+    .proj-card:hover {
+      border-color: rgba(168,85,247,.4); transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(168,85,247,.15);
+    }
+    .proj-card:hover::before { opacity: 1; }
+    .proj-screenshot { height: 150px; position: relative; overflow: hidden; }
+    .proj-screenshot .overlay {
+      position: absolute; inset: 0; background: rgba(6,6,10,.5);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity .3s;
+    }
+    .proj-card:hover .overlay { opacity: 1; }
+    .proj-info { padding: 1.2rem 1.4rem; }
+    .proj-info h3 { font-size: 1rem; font-weight: 700; color: #fff; margin-bottom: .5rem; }
+    .proj-info p { font-size: .83rem; color: var(--lgray); line-height: 1.6; margin-bottom: 1rem; }
+    .proj-footer { display: flex; align-items: center; justify-content: space-between; }
+    .proj-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .ptag { padding: .2rem .6rem; border-radius: 50px; font-size: .68rem; font-weight: 600; background: rgba(168,85,247,.08); color: var(--v); border: 1px solid rgba(168,85,247,.2); }
+    .ptag.b { background: rgba(59,130,246,.08); color: var(--b); border-color: rgba(59,130,246,.2); }
+    .ptag.c { background: rgba(8,145,178,.08); color: var(--c); border-color: rgba(8,145,178,.2); }
+    .ptag.g { background: rgba(255,255,255,.04); color: #4B5563; border-color: rgba(255,255,255,.06); }
+    .proj-link { font-size: .78rem; font-weight: 600; color: var(--lgray); display: inline-flex; align-items: center; gap: .3rem; transition: color .25s; }
+    .proj-link:hover { color: var(--v); }
+    .proj-click-hint {
+      position: absolute; top: .7rem; right: .7rem;
+      font-size: .65rem; color: #374151; background: rgba(255,255,255,.04);
+      padding: .2rem .5rem; border-radius: 4px; font-weight: 600;
+      opacity: 0; transition: opacity .3s;
+    }
+    .proj-card:hover .proj-click-hint { opacity: 1; }
+
+    /* Certificats */
+    .cert-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.25rem; max-width: 860px; margin: 0 auto; }
+    .cert-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .3s, transform .3s; }
+    .cert-card:hover { border-color: rgba(168,85,247,.4); transform: translateY(-4px); }
+    .cert-preview { height: 130px; background: #fff; display: flex; align-items: center; justify-content: center; }
+    .cert-inner { width: 88%; height: 86%; border: 2px solid #1e3a5f; border-radius: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg,#f8fafc,#e2e8f0); position: relative; }
+    .cert-inner::before { content: ''; position: absolute; top: 6px; left: 6px; right: 6px; bottom: 6px; border: 1px solid rgba(30,58,95,.2); border-radius: 2px; }
+    .cert-badge { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,var(--vd),var(--b)); display: flex; align-items: center; justify-content: center; font-size: .9rem; color: #fff; margin-bottom: 8px; }
+    .cert-title-text { font-size: .52rem; font-weight: 700; color: #1e3a5f; text-transform: uppercase; letter-spacing: .08em; text-align: center; padding: 0 8px; }
+    .cert-name-text { font-size: .62rem; font-weight: 800; color: #0f172a; margin-top: 4px; text-align: center; }
+    .cert-info { padding: .9rem 1.1rem 1.1rem; }
+    .cert-info h4 { font-size: .9rem; font-weight: 700; color: #fff; margin-bottom: .3rem; }
+    .cert-info p { font-size: .75rem; color: var(--lgray); margin-bottom: .8rem; }
+    .cert-progress-label { display: flex; justify-content: space-between; font-size: .68rem; color: #4B5563; margin-bottom: .35rem; font-weight: 600; }
+    .cert-progress-label .cert-pct { color: var(--v); font-weight: 700; }
+    .cert-progress-bar { height: 4px; background: rgba(255,255,255,.07); border-radius: 2px; overflow: hidden; }
+    .cert-progress-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--v), var(--b)); }
+
+    /* Tech Stack */
+    .stack-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 1rem; }
+    .stack-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.4rem .8rem; display: flex; flex-direction: column; align-items: center; gap: .7rem; transition: border-color .3s, transform .3s, box-shadow .3s; cursor: default; }
+    .stack-item:hover { border-color: rgba(168,85,247,.4); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(168,85,247,.12); }
+    .stack-icon { width: 52px; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; }
+    .stack-name { font-size: .75rem; font-weight: 700; color: #D1D5DB; text-align: center; }
+
+    /* ══════════════════════════════════════════
+       SECTION CONTACT
+    ══════════════════════════════════════════ */
+    #contact { padding: 9rem 3rem; }
+    .contact-inner { max-width: 1260px; margin: 0 auto; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3rem; }
+    .contact-left { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 2.5rem; }
+    .contact-left h3 { font-size: 1.5rem; font-weight: 800; color: var(--v); margin-bottom: .4rem; }
+    .contact-left > p { color: var(--lgray); font-size: .9rem; margin-bottom: 2rem; line-height: 1.6; }
+    .form-input-wrap { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .85rem 1.1rem; background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 10px; color: #374151; font-size: .9rem; margin-bottom: 1.1rem; transition: border-color .25s; }
+    .form-input-wrap:focus-within { border-color: rgba(168,85,247,.5); }
+    .form-input-wrap input, .form-input-wrap textarea { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-family: 'Inter',sans-serif; font-size: .9rem; }
+    .form-input-wrap input::placeholder, .form-input-wrap textarea::placeholder { color: #374151; }
+    .form-input-wrap textarea { resize: vertical; min-height: 100px; }
+    .btn-send { width: 100%; padding: .9rem; background: var(--v); color: #fff; border: none; border-radius: 10px; font-family: 'Inter',sans-serif; font-size: .95rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .6rem; box-shadow: 0 0 18px rgba(168,85,247,.4), 0 0 40px rgba(168,85,247,.18); transition: background .25s, transform .2s, box-shadow .25s; }
+    .btn-send:hover { background: var(--vh); transform: translateY(-2px); box-shadow: 0 0 28px rgba(168,85,247,.6), 0 0 60px rgba(168,85,247,.28); }
+    .contact-right { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 2.5rem; }
+    .contact-right h3 { font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: .4rem; display: flex; align-items: center; gap: .6rem; }
+    .contact-right > p { color: var(--lgray); font-size: .88rem; margin-bottom: 2rem; }
+    .info-cards { display: flex; flex-direction: column; gap: .8rem; margin-bottom: 2rem; }
+    .info-card { display: flex; align-items: center; gap: .9rem; padding: .9rem 1rem; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 10px; transition: border-color .25s, transform .2s; }
+    .info-card:hover { border-color: rgba(168,85,247,.35); transform: translateY(-2px); }
+    .info-icon { width: 38px; height: 38px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .info-text small { display: block; font-size: .68rem; color: #374151; text-transform: uppercase; letter-spacing: .08em; }
+    .info-text span { font-size: .88rem; font-weight: 600; color: #D1D5DB; }
+    .connect-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #374151; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .connect-title::before { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .connect-links { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .connect-item { display: flex; align-items: center; gap: .8rem; padding: .85rem 1rem; background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 10px; transition: border-color .25s, transform .2s; }
+    .connect-item:hover { border-color: rgba(168,85,247,.35); transform: translateY(-2px); }
+    .connect-icon { width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex-shrink: 0; }
+    .connect-text small { display: block; font-size: .65rem; color: #374151; text-transform: uppercase; letter-spacing: .08em; }
+    .connect-text span { font-size: .82rem; font-weight: 600; color: #D1D5DB; }
+    #formMsg { display: none; margin-top: 1rem; padding: .75rem 1rem; background: rgba(16,185,129,.1); border: 1px solid rgba(16,185,129,.3); border-radius: 8px; color: #34d399; font-size: .88rem; font-weight: 600; }
+
+    /* ══════════════════════════════════════════
+       PAGE DÉTAIL PROJET (overlay)
+    ══════════════════════════════════════════ */
+    #project-detail {
+      position: fixed; inset: 0; z-index: 200;
+      background: #06060a; overflow-y: auto;
+      transform: translateX(100%);
+      transition: transform .45s cubic-bezier(.4,0,.2,1);
+    }
+    #project-detail.open { transform: translateX(0); }
+    .pd-nav {
+      position: sticky; top: 0; z-index: 10;
+      padding: 1.2rem 3rem;
+      background: rgba(6,6,10,.85); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 1.5rem;
+    }
+    .pd-back-btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      padding: .55rem 1.2rem; background: rgba(255,255,255,.05);
+      border: 1px solid var(--border); border-radius: 8px;
+      color: #D1D5DB; font-size: .85rem; font-weight: 600;
+      cursor: pointer; transition: border-color .25s, color .25s, transform .2s;
+    }
+    .pd-back-btn:hover { border-color: var(--v); color: var(--v); transform: translateX(-3px); }
+    .pd-breadcrumb { font-size: .82rem; color: #4B5563; }
+    .pd-breadcrumb span { color: var(--lgray); }
+    .pd-breadcrumb i { font-size: .65rem; margin: 0 .4rem; }
+    .pd-body { max-width: 1260px; margin: 0 auto; padding: 4rem 3rem; }
+    .pd-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4rem; align-items: start; }
+    .pd-left h1 {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+      line-height: 1.1; margin-bottom: .6rem;
+    }
+    .pd-underline {
+      width: 80px; height: 4px; border-radius: 2px;
+      background: linear-gradient(90deg, var(--v), var(--b));
+      margin-bottom: 1.5rem;
+      box-shadow: 0 0 14px rgba(168,85,247,.5);
+    }
+    .pd-desc { color: var(--lgray); line-height: 1.8; font-size: 1rem; margin-bottom: 2rem; }
+    .pd-meta { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+    .pd-period { font-size: .78rem; color: #4B5563; background: rgba(255,255,255,.04); padding: .3rem .8rem; border-radius: 20px; border: 1px solid var(--border); }
+    .pd-stats-row { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .pd-stat {
+      flex: 1; padding: 1rem; background: rgba(255,255,255,.04);
+      border: 1px solid var(--border); border-radius: 12px;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .pd-stat-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(168,85,247,.1); color: var(--v); display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+    .pd-stat-num { font-size: 1.5rem; font-weight: 900; color: #fff; }
+    .pd-stat-lbl { font-size: .68rem; color: #4B5563; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; }
+    .pd-actions { display: flex; gap: .9rem; margin-bottom: 2.5rem; }
+    .pd-tech-section h3 { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
+    .pd-tech-section h3 i { color: var(--v); }
+    .pd-tags { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .pd-tag {
+      padding: .35rem .85rem; border-radius: 8px; font-size: .78rem; font-weight: 600;
+      background: rgba(168,85,247,.08); color: var(--v);
+      border: 1px solid rgba(168,85,247,.2);
+      display: flex; align-items: center; gap: .35rem;
+      transition: background .25s, transform .2s;
+    }
+    .pd-tag:hover { background: rgba(168,85,247,.15); transform: translateY(-2px); }
+    .pd-right { position: sticky; top: 6rem; }
+    .pd-preview {
+      border-radius: 16px; overflow: hidden; margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 0 40px rgba(124,58,237,.2);
+    }
+    .pd-features { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; }
+    .pd-features h3 { font-size: .95rem; font-weight: 700; color: #fff; margin-bottom: 1.25rem; display: flex; align-items: center; gap: .5rem; }
+    .pd-features h3 i { color: #f59e0b; }
+    .pd-features ul { display: flex; flex-direction: column; gap: .75rem; }
+    .pd-features li { display: flex; align-items: flex-start; gap: .75rem; font-size: .88rem; color: var(--lgray); line-height: 1.6; }
+    .pd-features li::before { content: '●'; color: var(--v); flex-shrink: 0; margin-top: .2rem; font-size: .5rem; }
+
+    /* ══════════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════════ */
+    footer { text-align: center; padding: 2rem; color: #1F2937; font-size: .78rem; border-top: 1px solid var(--border); position: relative; z-index: 10; }
+    footer span { color: var(--v); }
+
+    /* ══════════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════════ */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s}
+    .d4{transition-delay:.4s} .d5{transition-delay:.5s}
+
+    /* ══════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════ */
+    @media(max-width:1024px){
+      #accueil{padding:8rem 2rem 4rem}
+      .illustration{width:380px;height:360px}
+      .gear-1{font-size:220px} .gear-2{font-size:140px}
+    }
+    @media(max-width:860px){
+      header{padding:1rem 1.5rem}
+      .nav-links{display:none}
+      .hamburger{display:flex}
+      .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;width:100%;background:rgba(6,6,10,.97);border-bottom:1px solid var(--border);padding:1.5rem;gap:1.25rem}
+      .hero-inner{grid-template-columns:1fr}
+      .hero-visual{order:-1;margin-bottom:1rem}
+      .illustration{width:300px;height:280px}
+      .gear-1{font-size:180px} .gear-2{font-size:110px} .gear-3{font-size:70px}
+      .about-grid{grid-template-columns:1fr}
+      .avatar-wrap{justify-content:center}
+      .stats-row{grid-template-columns:1fr}
+      .proj-grid{grid-template-columns:1fr}
+      .cert-grid{grid-template-columns:1fr 1fr}
+      .stack-grid{grid-template-columns:repeat(3,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      #apropos,#projets,#contact{padding:7rem 1.5rem}
+      .pd-grid{grid-template-columns:1fr}
+      .pd-right{position:static}
+      .pd-body{padding:2rem 1.5rem}
+      .pd-nav{padding:1rem 1.5rem}
+    }
+    @media(max-width:500px){
+      .cert-grid{grid-template-columns:1fr}
+      .stack-grid{grid-template-columns:repeat(2,1fr)}
+      .connect-links{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ FOND ANIMÉ ══ -->
+  <div class="bg-anim">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+    <div class="blob blob-6"></div>
+    <div class="ray ray-1"></div>
+    <div class="ray ray-2"></div>
+    <div class="ray ray-3"></div>
+    <div class="ray ray-4"></div>
+    <div class="ray ray-5"></div>
+    <div class="particle pt1"></div>
+    <div class="particle pt2"></div>
+    <div class="particle pt3"></div>
+    <div class="particle pt4"></div>
+    <div class="particle pt5"></div>
+    <div class="particle pt6"></div>
+    <div class="particle pt7"></div>
+    <div class="particle pt8"></div>
+  </div>
+
+  <!-- ══ NAVBAR ══ -->
+  <header>
+    <nav>
+      <a href="#welcome" class="logo">AYMEN.</a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#accueil"  class="nav-link">Accueil</a></li>
+        <li><a href="#apropos" class="nav-link">À propos</a></li>
+        <li><a href="#projets" class="nav-link">Projets</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="burger"><span></span><span></span><span></span></div>
+    </nav>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       PAGE DÉTAIL PROJET (overlay)
+  ══════════════════════════════════════════ -->
+  <div id="project-detail">
+    <!-- Les blobs du fond restent visibles derrière -->
+    <div class="pd-nav">
+      <button class="pd-back-btn" onclick="hideProject()">
+        <i class="fas fa-arrow-left"></i> Retour
+      </button>
+      <div class="pd-breadcrumb">
+        Projets <i class="fas fa-chevron-right"></i> <span id="pd-bc"></span>
+      </div>
+    </div>
+    <div class="pd-body">
+      <div class="pd-grid">
+        <div class="pd-left">
+          <h1 id="pd-title"></h1>
+          <div class="pd-underline"></div>
+          <div class="pd-meta">
+            <span class="pd-period"><i class="fas fa-calendar-alt" style="color:var(--v);margin-right:.35rem"></i><span id="pd-period"></span></span>
+          </div>
+          <p class="pd-desc" id="pd-desc"></p>
+          <div class="pd-stats-row">
+            <div class="pd-stat">
+              <div class="pd-stat-icon"><i class="fas fa-code"></i></div>
+              <div>
+                <div class="pd-stat-num" id="pd-tech-count"></div>
+                <div class="pd-stat-lbl">Technologies</div>
+              </div>
+            </div>
+            <div class="pd-stat">
+              <div class="pd-stat-icon"><i class="fas fa-layer-group"></i></div>
+              <div>
+                <div class="pd-stat-num" id="pd-feat-count"></div>
+                <div class="pd-stat-lbl">Réalisations</div>
+              </div>
+            </div>
+          </div>
+          <div class="pd-actions">
+            <a id="pd-github" href="https://github.com/momo1737" target="_blank" class="btn-fill">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+          </div>
+          <div class="pd-tech-section">
+            <h3><i class="fas fa-code"></i> Technologies Utilisées</h3>
+            <div id="pd-tags" class="pd-tags"></div>
+          </div>
+        </div>
+        <div class="pd-right">
+          <div class="pd-preview" id="pd-preview"></div>
+          <div class="pd-features">
+            <h3><i class="fas fa-star"></i> Réalisations Clés</h3>
+            <ul id="pd-feats"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION BIENVENUE
+  ══════════════════════════════════════════ -->
+  <section id="welcome">
+    <div class="w-icons">
+      <div class="w-icon vi"><i class="fas fa-code"></i></div>
+      <div class="w-icon wh"><i class="fas fa-user"></i></div>
+      <div class="w-icon bl"><i class="fab fa-github"></i></div>
+    </div>
+    <h1 class="sub">Bienvenue sur mon</h1>
+    <h1 class="grad">Portfolio TI</h1>
+    <div class="w-badge">
+      <i class="fas fa-globe"></i>
+      <span id="domain-text"></span><span class="domain-cursor"></span>
+    </div>
+    <a href="#accueil" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION HERO
+  ══════════════════════════════════════════ -->
+  <section id="accueil">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge reveal">✦ Ready to Innovate</div>
+        <h1 class="hero-title reveal d1">
+          Technicien &amp;<br><span class="accent">Étudiant Génie TI</span>
+        </h1>
+        <div class="tw-wrap reveal d2">
+          <span id="tw"></span><span class="cursor">|</span>
+        </div>
+        <p class="hero-desc reveal d2">
+          La théorie des cours prend tout son sens quand on a les mains dans le cambouis.
+          Mon but : monter des réseaux solides, tester des failles de sécurité et explorer
+          le cloud avec mes propres projets.
+        </p>
+        <div class="tags reveal d3">
+          <span class="tag">Docker</span>
+          <span class="tag">Azure</span>
+          <span class="tag">Proxmox</span>
+          <span class="tag">Grafana</span>
+        </div>
+        <div class="cta reveal d3">
+          <a href="#projets" class="btn-fill">Projets ↗</a>
+          <a href="#contact" class="btn-ghost">Contact ✉</a>
+        </div>
+        <div class="socials reveal d4">
+          <a href="https://www.linkedin.com/in/aymen-cherguia-0887b42a8/" target="_blank" class="soc li"><i class="fab fa-linkedin"></i></a>
+          <a href="https://github.com/momo1737" target="_blank" class="soc gh"><i class="fab fa-github"></i></a>
+          <a href="mailto:aymencher86@gmail.com" class="soc em"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Illustration -->
+      <div class="hero-visual reveal d2">
+        <div class="illustration">
+          <i class="fas fa-gear gear gear-1"></i>
+          <i class="fas fa-gear gear gear-2"></i>
+          <i class="fas fa-gear gear gear-3"></i>
+          <div class="monitor">
+            <div class="monitor-body">
+              <div class="mon-frame">
+                <div class="mon-bar">
+                  <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+                </div>
+                <div class="mon-screen">
+                  <div class="mon-sidebar">
+                    <div class="sb-item purple" style="width:80%"></div>
+                    <div class="sb-item blue"   style="width:60%"></div>
+                    <div class="sb-item cyan"   style="width:90%"></div>
+                    <div class="sb-item gray"   style="width:50%"></div>
+                    <div class="sb-item purple" style="width:70%"></div>
+                    <div class="sb-item blue"   style="width:40%"></div>
+                    <div class="sb-item cyan"   style="width:80%"></div>
+                  </div>
+                  <div class="mon-code">
+                    <div class="cl or" style="width:55%"></div>
+                    <div class="cl ye" style="width:80%"></div>
+                    <div class="cl wh" style="width:40%"></div>
+                    <div class="cl or" style="width:65%"></div>
+                    <div class="cl pu" style="width:50%"></div>
+                    <div class="cl ye" style="width:75%"></div>
+                    <div class="cl cy" style="width:45%"></div>
+                    <div class="cl wh" style="width:60%"></div>
+                    <div class="cl or" style="width:35%"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="mon-stand"></div>
+              <div class="mon-base"></div>
+            </div>
+          </div>
+          <div class="fp cloud">
+            <div class="fp-icon"><i class="fas fa-cloud-arrow-down"></i></div>
+            <span>Cloud Deploy</span>
+          </div>
+          <div class="fp admin">
+            <div class="fp-icon"><i class="fas fa-terminal"></i></div>
+            <span>⚙ Admin Sys</span>
+          </div>
+          <div class="fp check">
+            <div class="fp-icon"><i class="fas fa-circle-check"></i></div>
+            <span>Sécurisé</span>
+          </div>
+          <div class="fp docker">
+            <div class="fp-icon"><i class="fab fa-docker"></i></div>
+            <span>Container</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION À PROPOS
+  ══════════════════════════════════════════ -->
+  <section id="apropos">
+    <div class="sec-header reveal container">
+      <h2 class="sec-title">À propos de moi</h2>
+      <p class="sec-sub">
+        <i class="fas fa-sparkles"></i> Transformer des idées en projets <i class="fas fa-sparkles"></i>
+      </p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <h3 class="about-greeting reveal">Salut, moi c'est</h3>
+        <h4 class="about-name reveal d1">Aymen Cherguia</h4>
+        <p class="about-bio reveal d2">
+          Je suis étudiant en Baccalauréat en génie des technologies de l'information à l'ETS (École de technologie supérieure).
+          Passionné par les infrastructures, la virtualisation et la cybersécurité, je me concentre sur la configuration,
+          le déploiement et la gestion de systèmes et services — avec des projets concrets dans mon homelab personnel.
+        </p>
+        <div class="about-btns reveal d3">
+          <a href="CV_Aymen.pdf" download="CV_Aymen_Cherguia.pdf" class="btn-fill">
+            <i class="fas fa-file-download"></i> Télécharger CV
+          </a>
+          <a href="#projets" class="btn-ghost">
+            <i class="fas fa-code"></i> Voir Projets
+          </a>
+        </div>
+      </div>
+      <div class="avatar-wrap reveal d2">
+        <div class="avatar-glow"></div>
+        <div class="avatar-circle">
+          <div class="avatar-scan"></div>
+          <div class="avatar-inner-glow"></div>
+          <div class="avatar-scanline"></div>
+          <i class="fas fa-person"></i>
+          <div class="avatar-sheen"></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card reveal">
+        <div class="stat-top">
+          <div class="stat-ico"><i class="fas fa-server"></i></div>
+          <span class="stat-num">3</span>
+        </div>
+        <div class="stat-lbl">Projets personnels</div>
+        <div class="stat-sub">Homelab • Cloud • Monitoring</div>
+        <i class="fas fa-arrow-up-right-from-square stat-arr"></i>
+      </div>
+      <div class="stat-card reveal d1">
+        <div class="stat-top">
+          <div class="stat-ico"><i class="fas fa-award"></i></div>
+          <span class="stat-num">2</span>
+        </div>
+        <div class="stat-lbl">Diplômes &amp; Certificats</div>
+        <div class="stat-sub">DEC Informatique · Bac ETS</div>
+        <i class="fas fa-arrow-up-right-from-square stat-arr"></i>
+      </div>
+      <div class="stat-card reveal d2">
+        <div class="stat-top">
+          <div class="stat-ico"><i class="fas fa-briefcase"></i></div>
+          <span class="stat-num">2</span>
+        </div>
+        <div class="stat-lbl">Expériences professionnelles</div>
+        <div class="stat-sub">Stage N2 · Tuteur</div>
+        <i class="fas fa-arrow-up-right-from-square stat-arr"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION PROJETS
+  ══════════════════════════════════════════ -->
+  <section id="projets">
+    <div class="portfolio-inner">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Mes Projets</h2>
+        <p class="sec-sub" style="display:block;text-align:center;max-width:580px;margin:0 auto;line-height:1.7">
+          Explorez mon aventure à travers mes projets, mes certifications et les technologies
+          maîtrisées. Chaque réalisation représente une étape de mon apprentissage continu.
+        </p>
+      </div>
+      <div class="tab-bar reveal">
+        <button class="tab-btn active" data-tab="tab-projets"><i class="fas fa-code"></i> Projets</button>
+        <button class="tab-btn" data-tab="tab-certs"><i class="fas fa-certificate"></i> Formations</button>
+        <button class="tab-btn" data-tab="tab-stack"><i class="fas fa-layer-group"></i> Technologies</button>
+      </div>
+
+      <!-- TAB PROJETS -->
+      <div class="tab-pane active" id="tab-projets">
+        <div class="proj-grid">
+
+          <div class="proj-card reveal" onclick="showProject('homelab')">
+            <span class="proj-click-hint">Voir détails</span>
+            <div class="proj-screenshot">
+              <div style="background:linear-gradient(135deg,#0d1117,#161b22);width:100%;height:100%;display:flex;flex-direction:column">
+                <div style="height:24px;background:#161b22;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.06)">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#ef4444"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#f59e0b"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+                  <span style="font-size:.55rem;color:#4B5563;margin-left:auto">Proxmox VE 8.x</span>
+                </div>
+                <div style="flex:1;padding:8px 10px;display:grid;grid-template-columns:50px 1fr;gap:8px">
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <div style="background:#7c3aed;height:5px;border-radius:3px;opacity:.7;width:90%"></div>
+                    <div style="background:rgba(255,255,255,.1);height:5px;border-radius:3px;width:70%"></div>
+                    <div style="background:rgba(168,85,247,.4);height:5px;border-radius:3px;width:85%"></div>
+                    <div style="background:rgba(255,255,255,.08);height:5px;border-radius:3px;width:55%"></div>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+                    <div style="background:rgba(168,85,247,.12);border:1px solid rgba(168,85,247,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:#a78bfa;font-weight:700">CPU 34%</div>
+                    <div style="background:rgba(8,145,178,.1);border:1px solid rgba(8,145,178,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:#22d3ee;font-weight:700">RAM 8GB</div>
+                    <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:#60a5fa;font-weight:700">8 VMs</div>
+                    <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:#34d399;font-weight:700">Online ✓</div>
+                  </div>
+                </div>
+              </div>
+              <div class="overlay"><span class="btn-fill" style="font-size:.8rem;padding:.5rem 1rem;pointer-events:none"><i class="fas fa-eye"></i> Voir</span></div>
+            </div>
+            <div class="proj-info">
+              <h3>Infrastructure &amp; Virtualisation</h3>
+              <p>Centre de données domestique avec Proxmox VE, segmentation réseau avancée et administration sécurité.</p>
+              <div class="proj-footer">
+                <div class="proj-tags"><span class="ptag">Proxmox</span><span class="ptag b">pfSense</span><span class="ptag c">VLANs</span></div>
+                <span class="proj-link">Détails →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal d1" onclick="showProject('portfolio')">
+            <span class="proj-click-hint">Voir détails</span>
+            <div class="proj-screenshot">
+              <div style="background:linear-gradient(135deg,#0d0d1a,#1a0d2e);width:100%;height:100%;display:flex;flex-direction:column">
+                <div style="height:24px;background:#12091e;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.06)">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#ef4444"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#f59e0b"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+                  <span style="font-size:.55rem;color:#4B5563;margin-left:auto">portfolio/index.html</span>
+                </div>
+                <div style="flex:1;padding:8px 10px;display:flex;flex-direction:column;gap:5px;font-family:monospace">
+                  <div style="display:flex;gap:5px;align-items:center">
+                    <span style="font-size:.48rem;color:#7c3aed">&lt;section</span>
+                    <span style="font-size:.48rem;color:#60a5fa">id=</span>
+                    <span style="font-size:.48rem;color:#34d399">"hero"</span>
+                    <span style="font-size:.48rem;color:#7c3aed">&gt;</span>
+                  </div>
+                  <div style="height:4px;border-radius:2px;background:linear-gradient(90deg,#7c3aed,#3b82f6);width:72%;margin-left:10px"></div>
+                  <div style="height:4px;border-radius:2px;background:rgba(255,255,255,.08);width:50%;margin-left:10px"></div>
+                  <div style="height:4px;border-radius:2px;background:rgba(168,85,247,.3);width:62%;margin-left:10px"></div>
+                  <div style="display:flex;gap:4px;margin-top:5px">
+                    <span style="font-size:.45rem;color:#a855f7;background:rgba(168,85,247,.12);padding:.15rem .5rem;border-radius:3px;border:1px solid rgba(168,85,247,.2)">HTML5</span>
+                    <span style="font-size:.45rem;color:#60a5fa;background:rgba(59,130,246,.1);padding:.15rem .5rem;border-radius:3px;border:1px solid rgba(59,130,246,.2)">CSS3</span>
+                    <span style="font-size:.45rem;color:#fbbf24;background:rgba(251,191,36,.1);padding:.15rem .5rem;border-radius:3px;border:1px solid rgba(251,191,36,.2)">JS</span>
+                  </div>
+                </div>
+              </div>
+              <div class="overlay"><span class="btn-fill" style="font-size:.8rem;padding:.5rem 1rem;pointer-events:none"><i class="fas fa-eye"></i> Voir</span></div>
+            </div>
+            <div class="proj-info">
+              <h3>Portfolio Web — Conception &amp; Dev.</h3>
+              <p>Portfolio entièrement sur mesure en HTML/CSS/JS pur, sans framework. Animations GPU, design responsive et architecture modulaire.</p>
+              <div class="proj-footer">
+                <div class="proj-tags"><span class="ptag">HTML5</span><span class="ptag b">CSS3</span><span class="ptag" style="color:#fbbf24;border-color:rgba(251,191,36,.3);background:rgba(251,191,36,.06)">JS</span></div>
+                <span class="proj-link">Détails →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="proj-card reveal d2" onclick="showProject('orchestration')">
+            <span class="proj-click-hint">Voir détails</span>
+            <div class="proj-screenshot">
+              <div style="background:linear-gradient(135deg,#050510,#0a0a18);width:100%;height:100%;display:flex;flex-direction:column">
+                <div style="height:24px;background:#0d0d1a;display:flex;align-items:center;padding:0 10px;gap:5px;border-bottom:1px solid rgba(255,255,255,.06)">
+                  <div style="width:6px;height:6px;border-radius:50%;background:#ef4444"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#f59e0b"></div>
+                  <div style="width:6px;height:6px;border-radius:50%;background:#22c55e"></div>
+                  <span style="font-size:.55rem;color:#4B5563;margin-left:auto">docker-compose.yml</span>
+                </div>
+                <div style="flex:1;padding:10px;display:flex;flex-direction:column;gap:6px">
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></div>
+                    <span style="font-size:.55rem;color:#9ca3af">nginx-proxy</span>
+                    <span style="font-size:.5rem;color:#34d399;margin-left:auto">running</span>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></div>
+                    <span style="font-size:.55rem;color:#9ca3af">postgres</span>
+                    <span style="font-size:.5rem;color:#34d399;margin-left:auto">running</span>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></div>
+                    <span style="font-size:.55rem;color:#9ca3af">portainer</span>
+                    <span style="font-size:.5rem;color:#34d399;margin-left:auto">running</span>
+                  </div>
+                  <div style="display:flex;gap:6px;align-items:center">
+                    <div style="width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></div>
+                    <span style="font-size:.55rem;color:#9ca3af">app-service</span>
+                    <span style="font-size:.5rem;color:#34d399;margin-left:auto">running</span>
+                  </div>
+                  <div style="height:3px;border-radius:2px;background:linear-gradient(90deg,#3b82f6,#06b6d4);width:70%;margin-top:2px"></div>
+                </div>
+              </div>
+              <div class="overlay"><span class="btn-fill" style="font-size:.8rem;padding:.5rem 1rem;pointer-events:none"><i class="fas fa-eye"></i> Voir</span></div>
+            </div>
+            <div class="proj-info">
+              <h3>Orchestration de Conteneurs &amp; Micro-services</h3>
+              <p>Migration vers une architecture micro-services Docker avec Portainer. Résolution d'un bug de communication inter-conteneurs réduisant les pannes de 80%.</p>
+              <div class="proj-footer">
+                <div class="proj-tags"><span class="ptag b">Docker</span><span class="ptag c">Portainer</span><span class="ptag">Compose</span></div>
+                <span class="proj-link">Détails →</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB FORMATIONS -->
+      <div class="tab-pane" id="tab-certs">
+        <div class="cert-grid">
+          <div class="cert-card reveal">
+            <div class="cert-preview">
+              <div class="cert-inner">
+                <div class="cert-badge"><i class="fas fa-graduation-cap"></i></div>
+                <div class="cert-title-text">Baccalauréat en Génie TI</div>
+                <div class="cert-name-text">École de Technologie Supérieure</div>
+              </div>
+            </div>
+            <div class="cert-info">
+              <h4>Bac. Génie TI — ETS</h4>
+              <p>École de technologie supérieure · 2025–2029</p>
+              <div class="cert-progress-label"><span>Progression</span><span class="cert-pct">15%</span></div>
+              <div class="cert-progress-bar"><div class="cert-progress-fill" style="width:15%"></div></div>
+            </div>
+          </div>
+          <div class="cert-card reveal d1">
+            <div class="cert-preview">
+              <div class="cert-inner">
+                <div class="cert-badge"><i class="fas fa-network-wired"></i></div>
+                <div class="cert-title-text">DEC Informatique — Réseaux &amp; Sécurité</div>
+                <div class="cert-name-text">Collège de Maisonneuve</div>
+              </div>
+            </div>
+            <div class="cert-info">
+              <h4>420.B0 — Infrastructure &amp; Sécurité</h4>
+              <p>Collège de Maisonneuve · 2021–2024</p>
+              <div class="cert-progress-label"><span>Complété</span><span class="cert-pct">100%</span></div>
+              <div class="cert-progress-bar"><div class="cert-progress-fill" style="width:100%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB TECHNOLOGIES -->
+      <div class="tab-pane" id="tab-stack">
+        <div class="stack-grid">
+          <div class="stack-item reveal"><div class="stack-icon" style="background:rgba(59,130,246,.15)"><i class="fab fa-docker" style="color:#60a5fa"></i></div><span class="stack-name">Docker</span></div>
+          <div class="stack-item reveal d1"><div class="stack-icon" style="background:rgba(168,85,247,.12)"><i class="fas fa-server" style="color:#a78bfa"></i></div><span class="stack-name">Proxmox</span></div>
+          <div class="stack-item reveal d2"><div class="stack-icon" style="background:rgba(234,179,8,.12)"><i class="fab fa-python" style="color:#fbbf24"></i></div><span class="stack-name">Python</span></div>
+          <div class="stack-item reveal d3"><div class="stack-icon" style="background:rgba(239,68,68,.1)"><i class="fas fa-terminal" style="color:#f87171"></i></div><span class="stack-name">Bash/Shell</span></div>
+          <div class="stack-item reveal d4"><div class="stack-icon" style="background:rgba(255,255,255,.06)"><i class="fab fa-git-alt" style="color:#f97316"></i></div><span class="stack-name">Git</span></div>
+          <div class="stack-item reveal"><div class="stack-icon" style="background:rgba(168,85,247,.12)"><i class="fas fa-fire" style="color:#a78bfa"></i></div><span class="stack-name">pfSense</span></div>
+          <div class="stack-item reveal d1"><div class="stack-icon" style="background:rgba(255,255,255,.06)"><i class="fab fa-windows" style="color:#60a5fa"></i></div><span class="stack-name">Windows Server</span></div>
+          <div class="stack-item reveal d2"><div class="stack-icon" style="background:rgba(249,115,22,.1)"><i class="fas fa-code" style="color:#fdba74"></i></div><span class="stack-name">PowerShell</span></div>
+          <div class="stack-item reveal d3"><div class="stack-icon" style="background:rgba(59,130,246,.12)"><i class="fas fa-route" style="color:#60a5fa"></i></div><span class="stack-name">Routage</span></div>
+          <div class="stack-item reveal d4"><div class="stack-icon" style="background:rgba(234,88,12,.12)"><i class="fab fa-java" style="color:#fb923c"></i></div><span class="stack-name">Java</span></div>
+          <div class="stack-item reveal"><div class="stack-icon" style="background:rgba(8,145,178,.12)"><i class="fas fa-globe" style="color:#22d3ee"></i></div><span class="stack-name">DNS</span></div>
+          <div class="stack-item reveal d1"><div class="stack-icon" style="background:rgba(16,185,129,.1)"><i class="fas fa-rotate-left" style="color:#34d399"></i></div><span class="stack-name">Reverse DNS</span></div>
+          <div class="stack-item reveal d2"><div class="stack-icon" style="background:rgba(255,165,0,.1)"><i class="fab fa-ubuntu" style="color:#e95420"></i></div><span class="stack-name">Ubuntu Server</span></div>
+          <div class="stack-item reveal d3"><div class="stack-icon" style="background:rgba(168,85,247,.1)"><i class="fas fa-server" style="color:#c084fc"></i></div><span class="stack-name">Debian Server</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SECTION CONTACT
+  ══════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="contact-inner">
+      <div class="sec-header reveal">
+        <h2 class="sec-title">Me Contacter</h2>
+        <p class="sec-sub">Une opportunité, une question ? Je lis tous mes messages.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-left reveal">
+          <h3>Prenons contact</h3>
+          <p>Vous avez quelque chose à discuter ? Envoyez-moi un message et parlons-en.</p>
+          <form id="contactForm" onsubmit="handleForm(event)">
+            <div class="form-input-wrap">
+              <i class="fas fa-user"></i>
+              <input type="text" placeholder="Votre Nom" required />
+            </div>
+            <div class="form-input-wrap">
+              <i class="fas fa-envelope"></i>
+              <input type="email" placeholder="Votre Email" required />
+            </div>
+            <div class="form-input-wrap" style="align-items:flex-start;padding-top:.9rem">
+              <i class="fas fa-comment" style="margin-top:.1rem"></i>
+              <textarea placeholder="Votre Message" required></textarea>
+            </div>
+            <button type="submit" class="btn-send">
+              <i class="fas fa-paper-plane"></i> Envoyer le message
+            </button>
+          </form>
+          <div id="formMsg"><i class="fas fa-check-circle"></i> Message envoyé avec succès !</div>
+        </div>
+        <div class="contact-right reveal d1">
+          <h3><i class="fas fa-share-nodes" style="color:var(--v)"></i> Retrouvez-moi</h3>
+          <p>Mes coordonnées et réseaux professionnels.</p>
+          <div class="info-cards">
+            <a href="mailto:aymencher86@gmail.com" class="info-card">
+              <div class="info-icon" style="background:rgba(59,130,246,.12);color:#60a5fa"><i class="fas fa-envelope"></i></div>
+              <div class="info-text"><small>Email</small><span>aymencher86@gmail.com</span></div>
+            </a>
+            <a href="tel:+14388783426" class="info-card">
+              <div class="info-icon" style="background:rgba(16,185,129,.1);color:#34d399"><i class="fas fa-phone"></i></div>
+              <div class="info-text"><small>Téléphone</small><span>+1 (438) 878-3426</span></div>
+            </a>
+            <a href="https://www.linkedin.com/in/aymen-cherguia-0887b42a8/" target="_blank" class="info-card">
+              <div class="info-icon" style="background:rgba(168,85,247,.12);color:#a78bfa"><i class="fab fa-linkedin"></i></div>
+              <div class="info-text"><small>LinkedIn</small><span>Aymen Cherguia</span></div>
+            </a>
+          </div>
+          <div class="connect-title">Réseaux</div>
+          <div class="connect-links">
+            <a href="https://github.com/momo1737" target="_blank" class="connect-item">
+              <div class="connect-icon" style="background:rgba(255,255,255,.06);color:#e5e7eb"><i class="fab fa-github"></i></div>
+              <div class="connect-text"><small>GitHub</small><span>@momo1737</span></div>
+            </a>
+            <a href="https://www.linkedin.com/in/aymen-cherguia-0887b42a8/" target="_blank" class="connect-item">
+              <div class="connect-icon" style="background:rgba(59,130,246,.12);color:#60a5fa"><i class="fab fa-linkedin"></i></div>
+              <div class="connect-text"><small>LinkedIn</small><span>Aymen C.</span></div>
+            </a>
+            <a href="mailto:aymencher86@gmail.com" class="connect-item">
+              <div class="connect-icon" style="background:rgba(239,68,68,.1);color:#f87171"><i class="fas fa-envelope"></i></div>
+              <div class="connect-text"><small>Email</small><span>aymencher86</span></div>
+            </a>
+            <a href="CV_Aymen.pdf" download="CV_Aymen_Cherguia.pdf" class="connect-item">
+              <div class="connect-icon" style="background:rgba(168,85,247,.12);color:#a78bfa"><i class="fas fa-file-pdf"></i></div>
+              <div class="connect-text"><small>Curriculum Vitae</small><span>Télécharger</span></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <span>Aymen Cherguia</span> — Génie des Technologies de l'Information · ETS Montréal</p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════ -->
+  <script>
+    /* ── Données projets ── */
+    const projectData = {
+      homelab: {
+        title: "Architecture d'Infrastructure & Virtualisation",
+        breadcrumb: "Homelab",
+        period: "Février 2026 — Présent",
+        desc: "Conception et déploiement d'un environnement de virtualisation d'entreprise basé sur l'hyperviseur Proxmox VE. L'objectif est de simuler une infrastructure réelle en intégrant des mécanismes de segmentation réseau, de gestion d'identité (Active Directory) et de conteneurisation, tout en respectant les standards de sécurité de l'industrie.",
+        techCount: 12, featCount: 4,
+        techs: ["Proxmox VE", "pfSense", "VLANs", "Windows Server (AD)", "Ubuntu Server", "Debian Linux", "Alpine Linux", "LXC Containers", "Docker", "Tailscale VPN", "Routage IP", "Fortinet Client"],
+        feats: [
+          "Sécurité par l'Isolation (VLANs) : segmentation stricte en zones Management, Production et Test avec règles de pare-feu granulaires via pfSense pour limiter la surface d'attaque.",
+          "Centralisation des Accès : contrôleur de domaine Windows Server (Active Directory) pour l'authentification centralisée et les politiques de groupe, simulant la gestion d'un parc informatique professionnel.",
+          "Optimisation des Ressources : déploiement hybride VM + LXC/Docker sur un i5-9400F avec 32 Go de RAM, permettant une haute densité de services.",
+          "Accessibilité Sécurisée : tunnel VPN Tailscale pour administration à distance sans exposition directe sur l'Internet public."
+        ],
+        previewBg: "linear-gradient(135deg,#0d1117,#161b22)",
+        previewIcon: "fas fa-server", previewColor: "#a78bfa"
+      },
+      portfolio: {
+        title: "Portfolio Web — Conception & Développement",
+        breadcrumb: "Portfolio",
+        period: "Mars 2026 — Présent",
+        desc: "Conception et développement d'un portfolio entièrement sur mesure, sans framework ni template. Le défi central : créer une expérience visuelle professionnelle avec des animations fluides, tout en garantissant des performances optimales. Un projet en HTML/CSS/JS pur qui démontre que la maîtrise des fondamentaux suffit à produire un résultat de niveau professionnel.",
+        techCount: 6, featCount: 4,
+        techs: ["HTML5 Sémantique", "CSS3 (Animations & Variables)", "JavaScript Vanilla", "Font Awesome 6", "Google Fonts (Inter)", "npx serve"],
+        feats: [
+          "Problème résolu : intégrer des animations complexes (blobs, rayons lumineux, particules, typewriter) sans alourdir les performances — résolu en utilisant exclusivement transform et opacity, propriétés optimisées par le GPU du navigateur.",
+          "Architecture CSS modulaire avec design tokens (variables CSS) pour assurer la cohérence visuelle et faciliter les modifications globales à grande échelle.",
+          "Navigation dynamique avec détection de section active via IntersectionObserver et smooth scroll natif, sans dépendance externe.",
+          "Design entièrement responsive mobile-first avec grille CSS adaptative, menu hamburger et mise en page fluide pour tous les formats d'écran."
+        ],
+        previewBg: "linear-gradient(135deg,#0d0d1a,#1a0d2e)",
+        previewIcon: "fas fa-code", previewColor: "#a855f7"
+      },
+      orchestration: {
+        title: "Orchestration de Conteneurs & Micro-services",
+        breadcrumb: "Docker / Micro-services",
+        period: "Mars 2026 — Présent",
+        desc: "Migration d'une architecture monolithique (VMs) vers une architecture de micro-services conteneurisés sur un serveur Ubuntu dédié au sein du Home Lab. Docker assure l'exécution des services et Portainer l'orchestration visuelle, permettant une gestion agile et une consommation minimale des ressources système.",
+        techCount: 7, featCount: 4,
+        techs: ["Docker", "Docker Compose", "Portainer CE", "Bridge Networks", "Ubuntu Server", "Nginx Proxy Manager", "Volumes Docker"],
+        feats: [
+          "Standardisation : utilisation de docker-compose pour définir et déployer des piles (stacks) de services entièrement reproductibles, éliminant les écarts entre les environnements.",
+          "Problème résolu : lors du déploiement initial, les conteneurs (base de données + application) perdaient leur communication après redémarrage — corrigé via des réseaux Bridge personnalisés avec noms DNS fixes, réduisant le temps de diagnostic des pannes de 80%.",
+          "Persistance et résilience : gestion rigoureuse des volumes Docker pour garantir l'intégrité des données lors des mises à jour d'images sans interruption de service.",
+          "Réseautage isolé : création de réseaux Docker dédiés par pile applicative pour cloisonner les services et limiter l'exposition des ports sur le LAN."
+        ],
+        previewBg: "linear-gradient(135deg,#050510,#0a0a18)",
+        previewIcon: "fab fa-docker", previewColor: "#60a5fa"
+      }
+    };
+
+    /* ── Afficher page détail projet ── */
+    function showProject(id) {
+      const p = projectData[id];
+      if (!p) return;
+
+      document.getElementById('pd-bc').textContent = p.breadcrumb;
+      document.getElementById('pd-title').textContent = p.title;
+      document.getElementById('pd-period').textContent = p.period;
+      document.getElementById('pd-desc').textContent = p.desc;
+      document.getElementById('pd-tech-count').textContent = p.techCount;
+      document.getElementById('pd-feat-count').textContent = p.featCount;
+
+      // Tags tech
+      const tagsEl = document.getElementById('pd-tags');
+      tagsEl.innerHTML = p.techs.map(t =>
+        `<span class="pd-tag"><i class="fas fa-circle-dot" style="font-size:.5rem;color:var(--v)"></i>${t}</span>`
+      ).join('');
+
+      // Réalisations
+      const featsEl = document.getElementById('pd-feats');
+      featsEl.innerHTML = p.feats.map(f => `<li>${f}</li>`).join('');
+
+      // Preview
+      document.getElementById('pd-preview').innerHTML = `
+        <div style="background:${p.previewBg};height:220px;display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center">
+            <i class="${p.previewIcon}" style="font-size:4rem;color:${p.previewColor};opacity:.7"></i>
+            <p style="font-size:.75rem;color:#4B5563;margin-top:.8rem;font-weight:600">${p.breadcrumb}</p>
+          </div>
+        </div>`;
+
+      document.getElementById('project-detail').classList.add('open');
+      document.getElementById('project-detail').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideProject() {
+      document.getElementById('project-detail').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Fermer avec Escape
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hideProject(); });
+
+    /* ── Typewriter domaine (page accueil, au chargement) ── */
+    (() => {
+      const domain = "momo1737.github.io";
+      const el = document.getElementById('domain-text');
+      const cursor = document.querySelector('.domain-cursor');
+      let i = 0;
+      function type() {
+        if (i < domain.length) {
+          el.textContent += domain[i++];
+          setTimeout(type, 85);
+        } else {
+          // curseur disparaît après la saisie
+          setTimeout(() => cursor.style.display = 'none', 1200);
+        }
+      }
+      setTimeout(type, 600); // démarre 600ms après chargement
+    })();
+
+    /* ── Typewriter hero (tape une fois complètement) ── */
+    (() => {
+      const text = "Réseautique - Cloud - Cybersécurité";
+      const el = document.getElementById('tw');
+      const section = document.getElementById('accueil');
+      let started = false;
+
+      function type(i) {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          setTimeout(() => type(i + 1), 60);
+        }
+        // garde le curseur visible à la fin
+      }
+
+      const obs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !started) {
+          started = true;
+          setTimeout(() => type(0), 300);
+        }
+      }, { threshold: 0.3 });
+      obs.observe(section);
+    })();
+
+    /* ── Scroll reveal ── */
+    (() => {
+      const els = document.querySelectorAll('.reveal');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(el => obs.observe(el));
+    })();
+
+    /* ── Active nav ── */
+    (() => {
+      const secs = document.querySelectorAll('section[id]');
+      const links = document.querySelectorAll('.nav-link');
+      function update() {
+        let cur = '';
+        secs.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = s.id; });
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+
+    /* ── Hamburger ── */
+    (() => {
+      const btn = document.getElementById('burger');
+      const menu = document.getElementById('navLinks');
+      btn.addEventListener('click', () => menu.classList.toggle('open'));
+      menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+    })();
+
+    /* ── Tabs ── */
+    (() => {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(btn.dataset.tab).classList.add('active');
+        });
+      });
+    })();
+
+    /* ── Formulaire contact ── */
+    function handleForm(e) {
+      e.preventDefault();
+      const form = document.getElementById('contactForm');
+      const msg = document.getElementById('formMsg');
+      form.style.opacity = '.5'; form.style.pointerEvents = 'none';
+      setTimeout(() => {
+        form.reset();
+        form.style.opacity = '1'; form.style.pointerEvents = 'auto';
+        msg.style.display = 'block';
+        setTimeout(() => msg.style.display = 'none', 4000);
+      }, 800);
+    }
+  </script>
+</body>
+</html>
